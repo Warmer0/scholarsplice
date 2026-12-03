@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="{{token}}"><title>ScholarSplice · 文献入库助手</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/library.css"></head>
+<body data-default-path="{{default_path}}"><main class="shell"><header class="hero"><div><h1>ScholarSplice</h1>
+<p class="subtitle">按自己的表头阅读论文，核对笔记后存入 Excel。</p></div><span class="status-badge">{{provider}}</span></header>
+<fieldset id="controls"><section class="panel"><h2>文献表格</h2>
+<button type="button" class="secondary-button" id="local">选择本地表格 · 写回原文件</button>
+<button type="button" id="path" class="text-button">输入文件路径</button>
+<p id="current" class="hint"></p>
+<button type="button" id="refreshBook" class="text-button" hidden>重新读取工作簿</button>
+<details><summary>使用模板或下载副本</summary>
+<label>上传工作簿，下载结果副本<input id="book" type="file" accept=".xlsx"></label>
+<button type="button" id="useTemplate" class="text-button">使用通用模板</button></details>
+<div class="grid">
+<label>目标工作表<select id="sheet"></select></label><label>表头行号<input id="row" type="number" min="1" max="500" value="1"></label></div>
+<button type="button" class="secondary-button" id="format" hidden>仅排版并下载</button>
+<h3>让 AI 填写的栏目</h3><div id="columns"></div></section>
+<section class="panel"><h2>阅读文献</h2><div class="grid"><label>正文 PDF<input id="paper" type="file" accept=".pdf"></label>
+<label>补充材料（可多选）<input id="si" type="file" accept=".pdf" multiple></label></div>
+<label>研究方向或阅读重点（可选）<textarea id="focus" rows="2" placeholder="例如：教育干预的对照设计、随访时长和研究局限"></textarea></label>
+<p class="hint">分析时会将所选栏目、阅读重点和 PDF 提取文字提交给当前模型服务。</p>
+<button class="primary-button" id="analyze">分析并生成预览</button></section>
+<section class="panel" id="preview" hidden><h2>核对入库内容</h2><p id="notes"></p><div id="fields"></div>
+<button class="primary-button" id="save">确认并下载更新后的表格</button></section></fieldset>
+<p id="status" role="status" aria-live="polite"></p></main><script type="module" src="/static/app.mjs"></script></body></html>
