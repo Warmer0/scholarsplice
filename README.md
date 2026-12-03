@@ -4,6 +4,10 @@ AI-assisted paper summaries for your Excel literature library.
 
 将论文正文和补充 PDF 整理成自己的 Excel 文献笔记。可选通用模板，也可以选择已有工作簿、工作表、表头行及要填写的列。模型根据列名和你的阅读重点生成草稿，支持逐项编辑、关键词标红和确认后写回原表或下载副本。
 
+## 界面预览
+
+![ScholarSplice 主界面，可选择 Excel 工作簿、填写栏目和上传论文 PDF](docs/scholarsplice-interface.png)
+
 ## 启动
 
 需要 Python 3.10 或更高版本，以及下文任意一种模型服务。
